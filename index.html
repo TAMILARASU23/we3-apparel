@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>we 3 | Premium Minimalist Apparel</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Explore we 3's curated collection of premium minimalist T-shirts, Polos, and Tank Tops for Men, Women, and Kids. Crafting comfort and timeless style.">
+  <meta name="keywords" content="we 3, minimalist fashion, premium tshirts, polos, tank tops, mens clothing, womens clothing, kids apparel">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" id="announcementBar">
+    <p>FREE SHIPPING ON ALL ORDERS OVER ₹999 • SHOP THE NEW ESSENTIALS</p>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="main-header" id="mainHeader">
+    <div class="header-container">
+      <!-- Logo -->
+      <a href="#" class="logo-wrapper" id="brandLogo">
+        <img src="assets/images/logo.jpg" alt="we 3" class="header-logo-img">
+      </a>
+
+      <!-- Navigation links -->
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-close-btn" id="navCloseBtn" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+        <a href="#" class="nav-item active" data-category="all">Shop All</a>
+        <a href="#" class="nav-item" data-category="men">Men</a>
+        <a href="#" class="nav-item" data-category="women">Women</a>
+        <a href="#" class="nav-item" data-category="kids">Kids</a>
+      </nav>
+
+      <!-- Utility Icons -->
+      <div class="header-utilities">
+        <!-- Search trigger -->
+        <button class="utility-btn" id="searchTrigger" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <!-- Wishlist -->
+        <button class="utility-btn" id="wishlistTrigger" aria-label="Wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span class="utility-badge" id="wishlistBadge">0</span>
+        </button>
+        <!-- Cart -->
+        <button class="utility-btn" id="cartTrigger" aria-label="Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="utility-badge" id="cartBadge">0</span>
+        </button>
+        <!-- Mobile Menu Hamburger -->
+        <button class="utility-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Expandable Search Overlay -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-container">
+      <div class="search-input-wrapper">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search for t-shirts, polos, tank tops..." autocomplete="off">
+        <button id="searchClearBtn" class="search-clear-btn" aria-label="Clear"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <button class="search-close-btn" id="searchCloseBtn">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="heroSection">
+    <div class="hero-background-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-tag">NEW SEASON 2026</span>
+      <h1 class="hero-title">we 3 / ESSENTIALS</h1>
+      <p class="hero-subtitle">Designed for comfort. Curated for style. Crafted for everyone. Explore our range of premium T-shirts, Polos, and Tank Tops.</p>
+      <div class="hero-actions">
+        <a href="#shopSection" class="btn btn-primary btn-lg">Explore Collection</a>
+        <a href="#" class="btn btn-outline btn-lg" id="heroLearnMore">View Story</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll Down</span>
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Shop Section -->
+  <main class="shop-section" id="shopSection">
+    <div class="container">
+      
+      <!-- Filters and Toolbar -->
+      <div class="shop-toolbar">
+        <!-- Category type pills -->
+        <div class="type-filters" id="typeFilters">
+          <button class="filter-pill active" data-type="all">All Products</button>
+          <button class="filter-pill" data-type="tshirt">T-Shirts</button>
+          <button class="filter-pill" data-type="polo">Polos</button>
+          <button class="filter-pill" data-type="tanktop">Tank Tops</button>
+        </div>
+
+        <!-- Sorting and controls -->
+        <div class="toolbar-controls">
+          <div class="product-count" id="productCount">Showing 9 items</div>
+          <div class="sort-wrapper">
+            <label for="sortSelect" class="sr-only">Sort by:</label>
+            <select id="sortSelect" class="sort-select">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="name-asc">Alphabetical: A-Z</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Filters Summary -->
+      <div class="active-filters-summary" id="activeFiltersSummary" style="display: none;">
+        <span class="summary-label">Active Filters:</span>
+        <div class="active-pills-list" id="activePillsList">
+          <!-- Dynamically inserted -->
+        </div>
+        <button class="clear-all-filters" id="clearAllFiltersBtn">Clear All</button>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="productsGrid">
+        <!-- Products will be generated dynamically by JavaScript -->
+        <div class="grid-skeleton">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Sliding Cart Drawer -->
+  <div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="cart-header">
+      <h2 id="cartTitle"><i class="fa-solid fa-bag-shopping"></i> Shopping Cart (<span id="cartCountHeader">0</span>)</h2>
+      <button class="cart-close-btn" id="cartCloseBtn" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- Free Shipping Progress -->
+    <div class="shipping-progress-container" id="shippingProgressContainer">
+      <p class="shipping-progress-text" id="shippingProgressText">Add ₹499 more for FREE shipping!</p>
+      <div class="shipping-progress-bar-bg">
+        <div class="shipping-progress-bar-fill" id="shippingProgressBarFill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items list -->
+    <div class="cart-items-wrapper" id="cartItemsWrapper">
+      <!-- Empty state -->
+      <div class="cart-empty-state" id="cartEmptyState">
+        <i class="fa-solid fa-bag-shopping empty-cart-icon"></i>
+        <h3>Your cart is empty</h3>
+        <p>Looks like you haven't added anything to your cart yet.</p>
+        <button class="btn btn-primary" id="cartStartShopping">Start Shopping</button>
+      </div>
+      <!-- Cart items list (rendered by JS) -->
+      <div class="cart-items-list" id="cartItemsList"></div>
+    </div>
+
+    <!-- Cart Footer / Checkout -->
+    <div class="cart-footer" id="cartFooter" style="display: none;">
+      <div class="cart-subtotal-row">
+        <span>Subtotal</span>
+        <span class="cart-subtotal-price" id="cartSubtotal">₹0.00</span>
+      </div>
+      <div class="cart-shipping-row">
+        <span>Shipping</span>
+        <span id="cartShipping">₹99.00</span>
+      </div>
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span class="cart-total-price" id="cartTotal">₹0.00</span>
+      </div>
+      <p class="cart-tax-note">Taxes and discounts calculated at checkout.</p>
+      <button class="btn btn-primary btn-block btn-lg" id="checkoutBtn">
+        Proceed to Checkout <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Drawer / Sidebar -->
+  <div class="wishlist-drawer-overlay" id="wishlistDrawerOverlay"></div>
+  <aside class="wishlist-drawer" id="wishlistDrawer" role="dialog" aria-modal="true" aria-labelledby="wishlistTitle">
+    <div class="wishlist-header">
+      <h2 id="wishlistTitle"><i class="fa-regular fa-heart"></i> My Wishlist (<span id="wishlistCountHeader">0</span>)</h2>
+      <button class="wishlist-close-btn" id="wishlistCloseBtn" aria-label="Close wishlist"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="wishlist-items-wrapper" id="wishlistItemsWrapper">
+      <div class="wishlist-empty-state" id="wishlistEmptyState">
+        <i class="fa-regular fa-heart empty-wishlist-icon"></i>
+        <h3>Your wishlist is empty</h3>
+        <p>Tap the heart icon on any product to save it here.</p>
+      </div>
+      <div class="wishlist-items-list" id="wishlistItemsList"></div>
+    </div>
+  </aside>
+
+  <!-- Product Quick View Modal -->
+  <div class="modal-overlay" id="productModalOverlay">
+    <div class="modal-wrapper modal-product-detail" role="dialog" aria-modal="true">
+      <button class="modal-close-btn" id="productModalCloseBtn" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="product-modal-content" id="productModalContent">
+        <!-- Dynamically rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="checkoutModalOverlay">
+    <div class="modal-wrapper modal-checkout" role="dialog" aria-modal="true">
+      <button class="modal-close-btn" id="checkoutModalCloseBtn" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="checkout-split-layout">
+        <!-- Left: Form -->
+        <div class="checkout-form-side">
+          <h2>Checkout Details</h2>
+          <form id="checkoutForm">
+            <div class="form-section">
+              <h3>1. Contact Information</h3>
+              <div class="form-group">
+                <label for="checkoutEmail">Email Address</label>
+                <input type="email" id="checkoutEmail" required placeholder="you@example.com">
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>2. Shipping Address</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="checkoutFirstName">First Name</label>
+                  <input type="text" id="checkoutFirstName" required placeholder="John">
+                </div>
+                <div class="form-group">
+                  <label for="checkoutLastName">Last Name</label>
+                  <input type="text" id="checkoutLastName" required placeholder="Doe">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="checkoutAddress">Address</label>
+                <input type="text" id="checkoutAddress" required placeholder="123 Luxury Lane, Block C">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="checkoutCity">City</label>
+                  <input type="text" id="checkoutCity" required placeholder="Chennai">
+                </div>
+                <div class="form-group">
+                  <label for="checkoutZip">PIN Code</label>
+                  <input type="text" id="checkoutZip" required placeholder="600001" pattern="[0-9]{6}">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>3. Payment Details (Simulation)</h3>
+              <div class="form-group">
+                <label for="checkoutCardName">Name on Card</label>
+                <input type="text" id="checkoutCardName" required placeholder="John Doe">
+              </div>
+              <div class="form-group">
+                <label for="checkoutCardNumber">Card Number</label>
+                <div class="card-input-wrapper">
+                  <input type="text" id="checkoutCardNumber" required placeholder="4111 2222 3333 4444" pattern="[0-9\s]{16,19}">
+                  <i class="fa-solid fa-credit-card"></i>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="checkoutCardExpiry">Expiry Date</label>
+                  <input type="text" id="checkoutCardExpiry" required placeholder="MM/YY" pattern="(0[1-9]|1[0-2])\/[0-9]{2}">
+                </div>
+                <div class="form-group">
+                  <label for="checkoutCardCvv">CVV</label>
+                  <input type="password" id="checkoutCardCvv" required placeholder="123" pattern="[0-9]{3,4}">
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg" id="submitOrderBtn">
+              <span class="btn-text">Place Order <span id="checkoutOrderTotal">₹0.00</span></span>
+              <span class="spinner" style="display: none;"><i class="fa-solid fa-spinner fa-spin"></i> Processing...</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Order Summary -->
+        <div class="checkout-summary-side">
+          <h2>Order Summary</h2>
+          <div class="checkout-items-list" id="checkoutItemsList">
+            <!-- Dynamically rendered -->
+          </div>
+          
+          <div class="checkout-totals">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="checkoutSubtotal">₹0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span id="checkoutShipping">₹99.00</span>
+            </div>
+            <hr>
+            <div class="summary-row total">
+              <span>Total</span>
+              <span id="checkoutTotal">₹0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Success Modal -->
+  <div class="modal-overlay" id="orderSuccessModalOverlay">
+    <div class="modal-wrapper modal-success" role="dialog" aria-modal="true">
+      <div class="success-content">
+        <div class="success-icon-wrapper">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h2>Order Placed Successfully!</h2>
+        <p class="order-id-label">Order ID: <span id="successOrderId">WE3-928172</span></p>
+        <p class="success-message">Thank you for shopping with we 3. We've sent a confirmation email to <strong id="successEmail">you@example.com</strong>. Your stylish essentials are on their way!</p>
+        
+        <div class="success-actions">
+          <button class="btn btn-primary" id="successCloseBtn">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Footer -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Logo and info -->
+        <div class="footer-brand">
+          <a href="#" class="footer-logo-wrapper">
+            <img src="assets/images/logo.jpg" alt="we 3" class="footer-logo-img">
+          </a>
+          <p class="footer-description">Crafting minimal apparel essentials for the modern lifestyle. Quality fabrics, conscious styling, designed for Men, Women, and Kids.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+          </div>
+        </div>
+
+        <!-- Links column 1 -->
+        <div class="footer-links">
+          <h3>Collection</h3>
+          <ul>
+            <li><a href="#" class="category-link" data-category="men">Men's Apparel</a></li>
+            <li><a href="#" class="category-link" data-category="women">Women's Apparel</a></li>
+            <li><a href="#" class="category-link" data-category="kids">Kids' Wear</a></li>
+            <li><a href="#" class="type-link" data-type="tshirt">Essentials T-Shirts</a></li>
+            <li><a href="#" class="type-link" data-type="polo">Classic Polos</a></li>
+            <li><a href="#" class="type-link" data-type="tanktop">Modern Tank Tops</a></li>
+          </ul>
+        </div>
+
+        <!-- Links column 2 -->
+        <div class="footer-links">
+          <h3>Customer Service</h3>
+          <ul>
+            <li><a href="#">Contact Support</a></li>
+            <li><a href="#">Shipping & Returns</a></li>
+            <li><a href="#">Size Guide</a></li>
+            <li><a href="#">Track Order</a></li>
+            <li><a href="#">Store Locator</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter Column -->
+        <div class="footer-newsletter">
+          <h3>Join the Club</h3>
+          <p>Subscribe to receive updates, access to exclusive deals, and more.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="Enter your email" required aria-label="Newsletter email">
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <hr class="footer-divider">
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 we 3 Apparel. All rights reserved.</p>
+        <div class="payment-badges">
+          <i class="fa-brands fa-cc-visa"></i>
+          <i class="fa-brands fa-cc-mastercard"></i>
+          <i class="fa-brands fa-cc-apple-pay"></i>
+          <i class="fa-brands fa-cc-paypal"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Script -->
+  <script src="app.js"></script>
+</body>
+</html>
